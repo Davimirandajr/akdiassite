@@ -5,6 +5,126 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Galeria | AkDias Cachos</title>
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .gallery-submeta {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--terracota);
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .gallery-item {
+      aspect-ratio: 4 / 5;
+      background: var(--branco);
+      border: 1px solid rgba(184, 92, 56, 0.14);
+      box-shadow: 0 16px 36px rgba(44, 30, 24, 0.08);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-6px);
+      border-color: rgba(184, 92, 56, 0.35);
+      box-shadow: 0 24px 46px rgba(44, 30, 24, 0.14);
+    }
+
+    .gallery-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      z-index: 2;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(250, 245, 238, 0.92);
+      backdrop-filter: blur(8px);
+      color: var(--cafe);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 16px rgba(44, 30, 24, 0.12);
+    }
+
+    .gallery-overlay {
+      opacity: 1;
+      background: linear-gradient(
+        to top,
+        rgba(44, 30, 24, 0.88) 0%,
+        rgba(44, 30, 24, 0.32) 48%,
+        transparent 100%
+      );
+      padding: 1.5rem;
+      transition: background 0.35s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      background: linear-gradient(
+        to top,
+        rgba(44, 30, 24, 0.94) 0%,
+        rgba(44, 30, 24, 0.42) 55%,
+        transparent 100%
+      );
+    }
+
+    .gallery-overlay h4 {
+      font-size: 1.5rem;
+      line-height: 1.15;
+      color: var(--branco);
+      margin-bottom: 0.25rem;
+    }
+
+    .gallery-overlay p {
+      font-size: 0.9rem;
+      color: rgba(250, 245, 238, 0.88);
+    }
+
+    .gallery-zoom-hint {
+      margin-top: 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ambar);
+      opacity: 0.92;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover .gallery-zoom-hint {
+      transform: translateX(4px);
+    }
+
+    .lightbox-box {
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .lightbox-box img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      text-align: center;
+      color: var(--creme);
+    }
+
+    .lightbox-caption h4 {
+      font-size: 1.6rem;
+      color: var(--branco);
+    }
+
+    .lightbox-caption p {
+      font-size: 0.95rem;
+      color: rgba(250, 245, 238, 0.82);
+    }
+  </style>
 </head>
 <body>
 <canvas id="curls-canvas"></canvas>
@@ -22,11 +142,11 @@
     <button class="menu-toggle" aria-label="Menu">☰</button>
     <nav>
       <ul>
-        <li><a href="index.html" class="">Início</a></li>
-        <li><a href="servicos.html" class="">Serviços</a></li>
-        <li><a href="transicao.html" class="">Transição Capilar</a></li>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="servicos.html">Serviços</a></li>
+        <li><a href="transicao.html">Transição Capilar</a></li>
         <li><a href="galeria.html" class="active">Galeria</a></li>
-        <li><a href="contato.html" class="btn-nav ">Agendar</a></li>
+        <li><a href="contato.html" class="btn-nav">Agendar</a></li>
       </ul>
     </nav>
   </div>
@@ -36,65 +156,89 @@
   <div class="section-header reveal">
     <div class="badge">📸 Transformações Reais</div>
     <h1>Galeria de <span>Resultados</span></h1>
-    <p>Confira alguns dos trabalhos realizados no espaço AkDias Cachos. Clique na foto para ampliar.</p>
+    <p>Movimento, brilho e identidade em cada curvatura. Clique em qualquer resultado para ampliar.</p>
+    <div class="gallery-submeta" id="gallery-count">Exibindo 6 resultados</div>
   </div>
 
   <div class="filters reveal">
     <button class="filter-btn active" data-filter="todos">Todos</button>
     <button class="filter-btn" data-filter="corte">Cortes</button>
-    <button class="filter-btn" data-filter="cor">Coloração & Ruivos</button>
+    <button class="filter-btn" data-filter="cor">Coloração &amp; Ruivos</button>
     <button class="filter-btn" data-filter="transicao">Transição</button>
   </div>
 
   <div class="gallery-grid reveal">
-    <div class="gallery-item" data-category="corte">
-      <img src="image/big-chop.png" alt="Corte e definição">
+    <article class="gallery-item" data-category="corte">
+      <span class="gallery-badge">Corte</span>
+      <img src="image/corte-definicao.png" alt="Corte e definição de cachos">
       <div class="gallery-overlay">
-        <h4>Corte & Definição</h4>
-        <p>Volume e leveza</p>
+        <h4>Corte &amp; Definição</h4>
+        <p>Volume equilibrado e cachos soltos</p>
+        <span class="gallery-zoom-hint">Toque para ampliar +</span>
       </div>
-    </div>
-    <div class="gallery-item" data-category="cor">
-      <img src="image/ruivo-cacheado.png" alt="Ruivo cacheado">
+    </article>
+
+    <article class="gallery-item" data-category="cor">
+      <span class="gallery-badge">Coloração</span>
+      <img src="image/ruivo-cacheado.png" alt="Cabelo cacheado ruivo vibrante">
       <div class="gallery-overlay">
         <h4>Ruivo Vibrante</h4>
-        <p>Cor com cachos saudáveis</p>
+        <p>Tom acobreado luminoso com saúde nos fios</p>
+        <span class="gallery-zoom-hint">Toque para ampliar +</span>
       </div>
-    </div>
-    <div class="gallery-item" data-category="corte">
-      <img src="image/crespo-poderoso.png" alt="Crespo volumoso">
+    </article>
+
+    <article class="gallery-item" data-category="corte">
+      <span class="gallery-badge">Corte</span>
+      <img src="image/crespo-poderoso.png" alt="Cabelo crespo volumoso e definido">
       <div class="gallery-overlay">
         <h4>Crespo Poderoso</h4>
-        <p>Finalização duradoura</p>
+        <p>Finalização com brilho e presença</p>
+        <span class="gallery-zoom-hint">Toque para ampliar +</span>
       </div>
-    </div>
-    <div class="gallery-item" data-category="transicao">
-      <img src="image/big-chop.png" alt="Big Chop">
+    </article>
+
+    <article class="gallery-item" data-category="transicao">
+      <span class="gallery-badge">Transição</span>
+      <img src="image/big-chop.png" alt="Big Chop em cabelo cacheado">
       <div class="gallery-overlay">
         <h4>Big Chop</h4>
-        <p>Liberdade natural</p>
+        <p>Liberdade e recomeço natural</p>
+        <span class="gallery-zoom-hint">Toque para ampliar +</span>
       </div>
-    </div>
-    <div class="gallery-item" data-category="cor">
-      <img src="image/iluminacao-dourada.png" alt="Loiro cacheado">
+    </article>
+
+    <article class="gallery-item" data-category="cor">
+      <span class="gallery-badge">Coloração</span>
+      <img src="image/iluminacao-dourada.png" alt="Cachos com iluminação dourada">
       <div class="gallery-overlay">
         <h4>Iluminação Dourada</h4>
-        <p>Brilho e movimento</p>
+        <p>Reflexos quentes e movimento natural</p>
+        <span class="gallery-zoom-hint">Toque para ampliar +</span>
       </div>
-    </div>
-    <div class="gallery-item" data-category="transicao">
-      <img src="image/cachos-naturais.png" alt="Cachos naturais">
+    </article>
+
+    <article class="gallery-item" data-category="transicao">
+      <span class="gallery-badge">Transição</span>
+      <img src="image/cachos-naturais.png" alt="Cachos naturais após transição">
       <div class="gallery-overlay">
         <h4>Cachos Naturais</h4>
-        <p>Pós-transição</p>
+        <p>Curvatura assumida com leveza</p>
+        <span class="gallery-zoom-hint">Toque para ampliar +</span>
       </div>
-    </div>
+    </article>
   </div>
 </main>
 
-<div id="lightbox" class="lightbox">
-  <button id="lightbox-close" class="lightbox-close">×</button>
-  <img id="lightbox-img" src="" alt="Ampliação">
+<div id="lightbox" class="lightbox" aria-hidden="true">
+  <button id="lightbox-close" class="lightbox-close" aria-label="Fechar">×</button>
+  <div class="lightbox-box">
+    <img id="lightbox-img" src="" alt="Ampliação">
+    <div class="lightbox-caption">
+      <h4 id="lightbox-title"></h4>
+      <p id="lightbox-desc"></p>
+    </div>
+  </div>
 </div>
 
 <footer>
@@ -125,5 +269,51 @@
 </footer>
 </div>
 <script src="js/script.js"></script>
+<script>
+  (function () {
+    const countEl = document.getElementById('gallery-count');
+    const btns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.gallery-item');
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbTitle = document.getElementById('lightbox-title');
+    const lbDesc = document.getElementById('lightbox-desc');
+
+    function updateCount() {
+      const visible = Array.from(cards).filter(c => c.style.display !== 'none').length;
+      if (countEl) {
+        countEl.textContent = visible === 1
+          ? 'Exibindo 1 resultado'
+          : `Exibindo ${visible} resultados`;
+      }
+    }
+
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setTimeout(updateCount, 10);
+      });
+    });
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        const h4 = card.querySelector('h4');
+        const p = card.querySelector('p');
+        if (lbImg && img) {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+        }
+        if (lbTitle && h4) lbTitle.textContent = h4.textContent;
+        if (lbDesc && p) lbDesc.textContent = p.textContent;
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lb && lb.classList.contains('open')) {
+        lb.classList.remove('open');
+      }
+    });
+  })();
+</script>
 </body>
 </html>
