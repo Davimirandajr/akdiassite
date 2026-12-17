@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar | AkDias Cachos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="curls-canvas"></canvas>
+<div class="content-wrapper">
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 1 0 0-8c-2 0-4 1.33-6 4Z"/>
+        </svg>
+      </div>
+      <div class="logo-text">AkDias <span>Cachos</span></div>
+    </a>
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="">Início</a></li>
+        <li><a href="servicos.html" class="">Serviços</a></li>
+        <li><a href="transicao.html" class="">Transição Capilar</a></li>
+        <li><a href="galeria.html" class="">Galeria</a></li>
+        <li><a href="contato.html" class="btn-nav active">Agendar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container section">
+  <div class="section-header reveal">
+    <div class="badge">📅 Atendimento Exclusivo</div>
+    <h1>Agende seu <span>Horário</span></h1>
+    <p>Preencha os dados abaixo para enviar uma mensagem pronta direto para o nosso WhatsApp.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="reveal">
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h3>📱 WhatsApp Direto</h3>
+        <p>Tire dúvidas sobre horários, valores e avaliações.</p>
+        <a href="https://wa.me/5598981946463" target="_blank" class="price-tag" style="text-decoration:none;">(98) 98194-6463 →</a>
+      </div>
+      <div class="card">
+        <h3>📸 Instagram</h3>
+        <p>Acompanhe dicas diárias, feedbacks e o nosso espaço.</p>
+        <a href="https://www.instagram.com/akdiascachos/" target="_blank" class="price-tag" style="text-decoration:none;">@akdiascachos →</a>
+      </div>
+    </div>
+
+    <div class="form-box reveal">
+      <form id="booking-form">
+        <div class="form-group">
+          <label for="nome">Seu nome</label>
+          <input type="text" id="nome" placeholder="Ex: Maria Silva" required>
+        </div>
+        <div class="form-group">
+          <label for="servico">Serviço desejado</label>
+          <select id="servico">
+            <option value="Corte Especializado">Corte Especializado</option>
+            <option value="Finalização & Fitagem">Finalização & Fitagem</option>
+            <option value="Hidratação / Nutrição">Hidratação / Nutrição</option>
+            <option value="Coloração / Iluminação">Coloração / Iluminação</option>
+            <option value="Consultoria de Transição / Big Chop">Consultoria de Transição / Big Chop</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="curvatura">Tipo de curvatura</label>
+          <select id="curvatura">
+            <option value="Ondulado (2A - 2C)">Ondulado (2A - 2C)</option>
+            <option value="Cacheado (3A - 3C)">Cacheado (3A - 3C)</option>
+            <option value="Crespo (4A - 4C)">Crespo (4A - 4C)</option>
+            <option value="Em Transição Capilar">Em Transição Capilar</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mensagem">Observações (opcional)</label>
+          <textarea id="mensagem" rows="3" placeholder="Conte um pouco sobre o que você procura..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Enviar pelo WhatsApp →</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>AkDias Cachos</h4>
+        <p>Especialistas em cabelos cacheados, crespos, ondulados e transição capilar. Cuidado real que valoriza a sua identidade.</p>
+      </div>
+      <div>
+        <h4>Páginas</h4>
+        <a href="index.html">Início</a>
+        <a href="servicos.html">Serviços e Tratamentos</a>
+        <a href="transicao.html">Guia de Transição</a>
+        <a href="galeria.html">Galeria de Resultados</a>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href="https://wa.me/5598981946463" target="_blank">WhatsApp: (98) 98194-6463</a>
+        <a href="https://www.instagram.com/akdiascachos/" target="_blank">Instagram: @akdiascachos</a>
+        <p>Atendimento com hora marcada</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 AkDias Cachos — Todos os direitos reservados.
+    </div>
+  </div>
+</footer>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeria | AkDias Cachos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="curls-canvas"></canvas>
+<div class="content-wrapper">
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 1 0 0-8c-2 0-4 1.33-6 4Z"/>
+        </svg>
+      </div>
+      <div class="logo-text">AkDias <span>Cachos</span></div>
+    </a>
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="">Início</a></li>
+        <li><a href="servicos.html" class="">Serviços</a></li>
+        <li><a href="transicao.html" class="">Transição Capilar</a></li>
+        <li><a href="galeria.html" class="active">Galeria</a></li>
+        <li><a href="contato.html" class="btn-nav ">Agendar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container section">
+  <div class="section-header reveal">
+    <div class="badge">📸 Transformações Reais</div>
+    <h1>Galeria de <span>Resultados</span></h1>
+    <p>Confira alguns dos trabalhos realizados no espaço AkDias Cachos. Clique na foto para ampliar.</p>
+  </div>
+
+  <div class="filters reveal">
+    <button class="filter-btn active" data-filter="todos">Todos</button>
+    <button class="filter-btn" data-filter="corte">Cortes</button>
+    <button class="filter-btn" data-filter="cor">Coloração & Ruivos</button>
+    <button class="filter-btn" data-filter="transicao">Transição</button>
+  </div>
+
+  <div class="gallery-grid reveal">
+    <div class="gallery-item" data-category="corte">
+      <img src="image/big-chop.png" alt="Corte e definição">
+      <div class="gallery-overlay">
+        <h4>Corte & Definição</h4>
+        <p>Volume e leveza</p>
+      </div>
+    </div>
+    <div class="gallery-item" data-category="cor">
+      <img src="image/ruivo-cacheado.png" alt="Ruivo cacheado">
+      <div class="gallery-overlay">
+        <h4>Ruivo Vibrante</h4>
+        <p>Cor com cachos saudáveis</p>
+      </div>
+    </div>
+    <div class="gallery-item" data-category="corte">
+      <img src="image/crespo-poderoso.png" alt="Crespo volumoso">
+      <div class="gallery-overlay">
+        <h4>Crespo Poderoso</h4>
+        <p>Finalização duradoura</p>
+      </div>
+    </div>
+    <div class="gallery-item" data-category="transicao">
+      <img src="image/big-chop.png" alt="Big Chop">
+      <div class="gallery-overlay">
+        <h4>Big Chop</h4>
+        <p>Liberdade natural</p>
+      </div>
+    </div>
+    <div class="gallery-item" data-category="cor">
+      <img src="image/iluminacao-dourada.png" alt="Loiro cacheado">
+      <div class="gallery-overlay">
+        <h4>Iluminação Dourada</h4>
+        <p>Brilho e movimento</p>
+      </div>
+    </div>
+    <div class="gallery-item" data-category="transicao">
+      <img src="image/cachos-naturais.png" alt="Cachos naturais">
+      <div class="gallery-overlay">
+        <h4>Cachos Naturais</h4>
+        <p>Pós-transição</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="lightbox" class="lightbox">
+  <button id="lightbox-close" class="lightbox-close">×</button>
+  <img id="lightbox-img" src="" alt="Ampliação">
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>AkDias Cachos</h4>
+        <p>Especialistas em cabelos cacheados, crespos, ondulados e transição capilar. Cuidado real que valoriza a sua identidade.</p>
+      </div>
+      <div>
+        <h4>Páginas</h4>
+        <a href="index.html">Início</a>
+        <a href="servicos.html">Serviços e Tratamentos</a>
+        <a href="transicao.html">Guia de Transição</a>
+        <a href="galeria.html">Galeria de Resultados</a>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href="https://wa.me/5598981946463" target="_blank">WhatsApp: (98) 98194-6463</a>
+        <a href="https://www.instagram.com/akdiascachos/" target="_blank">Instagram: @akdiascachos</a>
+        <p>Atendimento com hora marcada</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 AkDias Cachos — Todos os direitos reservados.
+    </div>
+  </div>
+</footer>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>
